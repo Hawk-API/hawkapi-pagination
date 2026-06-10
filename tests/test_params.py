@@ -34,6 +34,16 @@ def test_offset_rejects_non_positive_size() -> None:
         OffsetParams(size=-1)
 
 
+def test_offset_rejects_page_above_max_page() -> None:
+    """A huge page would force an enormous OFFSET / table scan (DoS)."""
+    with pytest.raises(ValueError, match="page must be <="):
+        OffsetParams(page=2_147_483_647)
+    with pytest.raises(ValueError, match="page must be <="):
+        OffsetParams(page=11, max_page=10)
+    # At the boundary it is accepted.
+    assert OffsetParams(page=10, max_page=10).page == 10
+
+
 def test_offset_offset_computation() -> None:
     p = OffsetParams(page=3, size=20)
     assert p.offset == 40
