@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hawkapi-pagination"
-version = "0.1.1"
+version = "0.1.2"
 description = "Pagination helpers for HawkAPI — cursor + offset, Page[T] response model, SQLAlchemy integration"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -14,7 +14,7 @@ authors = [
 ]
 keywords = ["hawkapi", "pagination", "cursor", "offset", "sqlalchemy"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Framework :: AsyncIO",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
